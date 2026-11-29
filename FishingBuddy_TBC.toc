@@ -1,6 +1,6 @@
 ## Interface: 20506
 ## Title: Fishing Buddy (Forever)
-## Version: 1.0.11
+## Version: 1.0.12
 ## Notes: Help with fishing related tasks -- clothing, fish information, etc.
 ## Notes-deDE: Erleichtert das Angeln - Ausrüstung und Fish-Infos
 ## Notes-frFR: Vous facilite la vie de pecheur. Informations sur les poissons, changement d'habits, etc.

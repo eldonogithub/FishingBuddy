@@ -510,12 +510,36 @@ local function CleanupButton(button)
     button:SetParent(nil);
 end
 
+-- Explicit tooltip handlers for option checkbuttons and their disabled-overlays.
+-- The Blizzard Options*CheckButtonTemplate no longer supplies an OnEnter that
+-- reads tooltipText on this client, so show it ourselves.
+local function Handle_OnEnter(self)
+    local tip = self.tooltipText or self.tooltip;
+    if ( not tip ) then return; end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+    if ( type(tip) == "table" ) then
+        for _, l in ipairs(tip) do
+            GameTooltip:AddLine(type(l) == "table" and tostring(l[1]) or tostring(l), nil, nil, nil, 1);
+        end
+        GameTooltip:Show();
+    else
+        GameTooltip:SetText(tip, nil, nil, nil, nil, 1);
+        GameTooltip:Show();
+    end
+end
+
+local function Handle_OnLeave(self)
+    GameTooltip:Hide();
+end
+
 function OptionsLib:NextButton()
     local button = self.optionbuttons[self.index];
     if ( not button ) then
         button = CreateFrame(
             "CheckButton", self.name.."Opt"..self.index,
             self.reference, "OptionsSmallCheckButtonTemplate");
+        button:SetScript("OnEnter", Handle_OnEnter);
+        button:SetScript("OnLeave", Handle_OnLeave);
         self.optionbuttons[self.index] = button;
     end
     self.index = self.index + 1;

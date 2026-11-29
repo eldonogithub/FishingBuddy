@@ -12,7 +12,7 @@ foreach ($relative in (git -C $repo ls-files)) {
         $content = [IO.File]::ReadAllText((Join-Path $repo $relative)).Replace('FishingBuddy','FishingBuddyEldon')
         if ($relative -eq 'FishingBuddy.toc') {
             $content = $content -replace '(?m)^## Title:.*','## Title: Fishing Buddy Eldon (Forever)'
-            $content = $content -replace '(?m)^## Version:.*','## Version: 1.0.11-Eldon.1'
+            $content = $content -replace '(?m)^## Version: *([^\r\n]+)','## Version: $1-Eldon.1'
             $content = $content -replace '(?m)^## (X-Curse-Project-ID|X-Wago-ID):.*\r?\n',''
         }
         if ($relative -match '^locale/') { $content = $content.Replace('NAME = "Fishing Buddy"','NAME = "Fishing Buddy Eldon"') }

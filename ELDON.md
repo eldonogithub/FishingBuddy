@@ -1,13 +1,13 @@
 # Fishing Buddy Eldon for Forever
 
 Original author: Sutorix (Bob Schumaker). Retail upstream: https://github.com/r-log/FishingBuddy.
-Forever compatibility baseline: crediar's Fishing Buddy Forever 1.0.11, CurseForge file 9656597.
+Forever compatibility baseline: crediar's Fishing Buddy Forever 1.0.12, CurseForge file 9772568.
 Original author notices and bundled library licenses remain in their source files.
 
 ## Branches
 
 - `main` mirrors `upstream/main` without local patches.
-- `vendor/forever-1.0.11` records the installed Forever release separately from Retail upstream.
+- `vendor/forever-1.0.12` records the current Forever release separately from Retail upstream.
 - `fixes/forever-eldon` contains our location statistics fix and renamed packaging.
 
 The Retail repository is an upstream reference, not the source of crediar's releases.

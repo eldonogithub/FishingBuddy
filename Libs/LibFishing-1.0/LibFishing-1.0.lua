@@ -84,6 +84,12 @@ function FishLib:CurrentVersionName()
         return "Retail"
     end
 
+    -- WoW Forever reports its own project ID (WOW_PROJECT_CAMELOT), not MAINLINE,
+    -- so IsForever() can never detect it. Check the project ID directly here.
+    if _G.WOW_PROJECT_CAMELOT and _G.WOW_PROJECT_ID == _G.WOW_PROJECT_CAMELOT then
+        return "Forever"
+    end
+
     if self.IsForever() then
         return "Forever"
     end
@@ -868,7 +874,7 @@ if ( not fishlibframe) then
     fishlibframe:RegisterEvent("PLAYER_ENTERING_WORLD");
     fishlibframe:RegisterEvent("PLAYER_LEAVING_WORLD");
     fishlibframe:RegisterEvent("UPDATE_CHAT_WINDOWS");
-    fishlibframe:RegisterEvent("LOOT_OPENED");
+    fishlibframe:RegisterEvent("LOOT_READY");
     fishlibframe:RegisterEvent("CHAT_MSG_SKILL");
     fishlibframe:RegisterEvent("SKILL_LINES_CHANGED");
     fishlibframe:RegisterEvent("UNIT_INVENTORY_CHANGED");
@@ -902,7 +908,9 @@ fishlibframe:SetScript("OnEvent", function(self, event, ...)
         self.fl:UpdateFishingSkill()
     elseif ( event == "CHAT_MSG_SKILL" ) then
         self.fl.caughtSoFar = 0;
-    elseif ( event == "LOOT_OPENED" ) then
+    elseif ( event == "LOOT_READY" ) then
+        -- LOOT_READY always fires when loot starts; LOOT_OPENED only fires if
+        -- the loot frame is shown, so it never fires with autoloot enabled.
         if (IsFishingLoot()) then
             self.fl.caughtSoFar = self.fl.caughtSoFar + 1;
         end

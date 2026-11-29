@@ -1,3 +1,11 @@
+Version 1.0.12:
+- Fixed missing option tooltips in all tabs (Outfits, Options, Locations)
+- Fixed "Combat switch" not controlling the automatic combat gear swap
+- Fixed catch counts not updating by watching LOOT_READY instead of LOOT_OPENED
+- Fixed fish rows showing blank counts/percentages under zone headers
+- Fixed the load message reporting "Classic" instead of "Forever" on WoW Forever
+- Refreshed included libraries (HereBeDragons-2.0, LibBabble-SubZone-3.0)
+
 Version 1.0.11:
 - Fixed "Enhance Fishing Sounds" not muting/restoring ambient sounds when switching gear
 - Added opt-in catch counts and percentages to the Locations tab ("Show catch counts and percentages")
