@@ -484,7 +484,7 @@ FishingEvents["VARIABLES_LOADED"] = function()
 end
 
 FishingEvents["PLAYER_REGEN_DISABLED"] = function(event, ...)
-	if ( not combatswitch and FL:IsFishingPole() ) then
+	if ( GetSettingBool("CombatSwitch") and not combatswitch and FL:IsFishingPole() ) then
 		-- okay, bad guys -- switch in weapons
 		local waswearing = GetWasWearing();
 		if ( waswearing ) then
@@ -492,12 +492,11 @@ FishingEvents["PLAYER_REGEN_DISABLED"] = function(event, ...)
 			EquipOutfitItem(waswearing, "MainHandSlot", mainhandslot);
 			EquipOutfitItem(waswearing, "SecondaryHandSlot", offhandslot);
 		end
-		combatswitch = true;
 	end
 end
 	
 FishingEvents["PLAYER_REGEN_ENABLED"] = function()
-	if ( combatswitch and not FL:IsFishingPole()) then
+	if ( GetSettingBool("CombatSwitch") and combatswitch and not FL:IsFishingPole()) then
 		-- go back to fishing
 		local fishing = GetFishingOutfit();
 		EquipOutfitItem(fishing, "MainHandSlot", mainhandslot);
