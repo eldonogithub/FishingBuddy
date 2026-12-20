@@ -11,6 +11,7 @@ foreach ($relative in (git -C $repo ls-files)) {
     if ([IO.Path]::GetExtension($relative) -in '.lua','.xml','.toc','.txt') {
         $content = [IO.File]::ReadAllText((Join-Path $repo $relative)).Replace('FishingBuddy','FishingBuddyEldon')
         if ($relative -eq 'FishingBuddy.toc') {
+            $content = "## Category: Eldon Addons`r`n" + ($content -replace '(?m)^## Category:[^\r\n]*\r?\n','')
             $content = $content -replace '(?m)^## Title:.*','## Title: Fishing Buddy Eldon (Forever)'
             $content = $content -replace '(?m)^## Version: *([^\r\n]+)','## Version: $1-Eldon.1'
             $content = $content -replace '(?m)^## (X-Curse-Project-ID|X-Wago-ID):.*\r?\n',''
