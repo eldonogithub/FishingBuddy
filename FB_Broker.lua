@@ -36,7 +36,8 @@ local function Do_OnClick(self, button)
 	end
 end
 
-local dataobj = ldb:NewDataObject("Fishing Broker", {
+local brokerName = "FishingBuddy Broker"
+local dataobj = ldb:GetDataObjectByName(brokerName) or ldb:NewDataObject(brokerName, {
     type = "data source",
     icon = "Interface\\Icons\\Trade_Fishing",
     OnClick = Do_OnClick,
