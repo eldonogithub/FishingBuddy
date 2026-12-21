@@ -1,4 +1,5 @@
 ## Interface: 16001
+## IconTexture: Interface\Icons\INV_Fishingpole_01
 ## Title: Fishing Buddy (Forever)
 ## Version: 1.0.12
 ## Notes: Help with fishing related tasks -- clothing, fish information, etc.
